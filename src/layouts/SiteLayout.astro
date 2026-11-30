@@ -1,0 +1,44 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import YandexMetrika from '../components/YandexMetrika.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'contacts' | 'policy' | '404';
+}
+
+const { title, description, page } = Astro.props;
+const previewImage = new URL('/metall-list-preview.jpg', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="ru" class={page !== 'policy' ? 'has-sticky-header' : undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Металл-лист — поставщик оцинкованной стали" />
+    <meta name="theme-color" content="#252b31" />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <YandexMetrika />
+    <a class="skip" href="#main">Перейти к содержанию</a>
+    <SiteHeader page={page} />
+    <CookieConsent />
+    <slot />
+    <SiteFooter compact={page === 'policy'} />
+  </body>
+</html>

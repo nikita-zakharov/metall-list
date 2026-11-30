@@ -1,0 +1,67 @@
+<section
+  class="section lead-section"
+  id="request"
+  aria-labelledby="request-title"
+>
+  <div class="container lead-layout">
+    <div>
+      <p class="section-label">06 / Заявка</p>
+      <h2 id="request-title">Узнайте цену и наличие</h2>
+      <p class="intro">
+        Укажите, какой металл вам нужен. Проверим наличие, рассчитаем
+        стоимость и свяжемся с вами
+      </p>
+    </div>
+    <form
+      class="lead-form"
+      id="lead-form"
+      data-endpoint="/send-lead.php"
+      novalidate
+    >
+      <label for="lead-phone">Номер телефона *</label>
+      <div class="lead-field">
+        <input
+          id="lead-phone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="+7 (999) 999-99-99"
+          maxlength="18"
+          required
+          aria-describedby="lead-phone-error"
+        />
+        <p class="lead-field-error" id="lead-phone-error" aria-live="polite"></p>
+      </div>
+      <label for="lead-details">Что вам требуется?</label>
+      <div class="lead-field">
+        <textarea
+          id="lead-details"
+          name="details"
+          placeholder="Пример: оцинкованный лист 0,5 мм, 2 тонны. Нужна доставка в Воронеж"
+          aria-describedby="lead-details-error"
+        ></textarea>
+        <p class="lead-field-error" id="lead-details-error" aria-live="polite"></p>
+      </div>
+      <button class="button" type="submit">
+        Уточнить цену и наличие
+      </button>
+      <p class="form-message" id="lead-message" role="status" aria-atomic="true"></p>
+      <p class="small">
+        Нажимая кнопку, вы соглашаетесь на обработку персональных данных в
+        соответствии с{' '}
+        <a href="/policy.html">политикой конфиденциальности</a>.
+      </p>
+    </form>
+  </div>
+</section>
+
+<div class="lead-toast" id="lead-toast" hidden>
+  <p class="lead-toast-message">
+    <strong>Заявка отправлена</strong>
+    <span>Позвоним вам по указанному номеру в рабочее время.</span>
+  </p>
+  <button class="lead-toast-close" type="button" aria-label="Закрыть уведомление">×</button>
+</div>
+
+<script src="../../scripts/lead-form.js"></script>

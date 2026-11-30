@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 16px;
+  z-index: 11;
+  padding: 12px;
+  background: var(--white);
+}
+.skip:not(:focus) {
+  transform: translateY(-150%);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 12px;
+  padding-block: 64px clamp(56px, 8vw, 96px);
+}
+.contacts-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 42px);
+  background: var(--white);
+}
+.contacts-card h2 {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+.contact-details,
+.company-details,
+.contacts-card p {
+  margin: 0;
+}
+.contact-details > div + div {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.contact-details dt {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.contact-details dd,
+.company-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.contact-details a {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.contact-details a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contact-phones {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-phones .primary-phone {
+  color: var(--ink);
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.035em;
+}
+.phone-note {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.company-details {
+  margin-top: 18px;
+}
+.company-details > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 4px 12px;
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+}
+.company-details dt {
+  color: var(--muted);
+}
+.company-details dd {
+  font-variant-numeric: tabular-nums;
+}
+
+footer {
+  padding: 27px 0;
+  font-size: 13px;
+}
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.footer-content p {
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .contacts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .contacts-grid {
+    padding-top: 16px;
+  }
+  .company-details > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

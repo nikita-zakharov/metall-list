@@ -1,0 +1,75 @@
+---
+import ProductCard from './ProductCard.astro';
+import SheetCatalog from './SheetCatalog.astro';
+---
+
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="container">
+    <p class="section-label">01 / Продукция</p>
+    <h2 id="products-title">Что поставляем</h2>
+    <p class="intro">
+      Оцинкованная сталь для воздуховодов и вентиляции, агротехники,
+      деталей и дорожных знаков. Подберём поставку под параметры вашего
+      заказа.
+    </p>
+    <p class="product-manufacturer">
+      <img
+        src="/NLMK-logo.webp"
+        alt=""
+        width="1246"
+        height="677"
+        loading="lazy"
+      />
+      <span>Оцинкованная сталь производства НЛМК</span>
+    </p>
+    <div class="product-list">
+      <ProductCard
+        title="Оцинкованные листы"
+        status="Со склада в Воронеже"
+        description="Стандартный размер — 1250 × 2500 мм. Разные толщины. Нестандартные размеры и резку организуем у партнёров."
+        note="Наличие нужной толщины и объёма уточняйте при заказе."
+        action={{ href: '#sheet-prices', label: 'Смотреть толщины и цены' }}
+        image={{
+          src: '/ocinkovannye-listy.webp',
+          width: 998,
+          height: 739,
+          alt: 'Оцинкованные стальные листы',
+        }}
+      />
+      <ProductCard
+        title="Оцинкованные рулоны"
+        status="Под заказ · 2–3 дня"
+        description="Толщину, ширину и массу рулона согласуем под потребность производства."
+        note="Стоимость и срок поставки подтвердим перед выставлением счёта."
+        image={{
+          src: '/ocinkovannye-rulony.webp',
+          width: 443,
+          height: 371,
+          alt: 'Рулон оцинкованной стали',
+        }}
+      />
+      <ProductCard
+        title="Оцинкованный штрипс"
+        status="Под заказ · 2–5 дней"
+        description="Оцинкованная лента по вашим параметрам. Укажите толщину, ширину и необходимый объём."
+        note="Стоимость и срок поставки подтвердим перед выставлением счёта."
+        image={{
+          src: '/ocinkovannyj-shtrips.webp',
+          width: 411,
+          height: 386,
+          alt: 'Оцинкованная лента в рулоне',
+        }}
+      />
+    </div>
+    <SheetCatalog />
+    <div class="catalog-note">
+      <p>
+        Цену согласуем с учётом объёма партии и условий поставки. Работаем
+        с НДС.
+      </p>
+      <a href="tel:88001013612"
+        >Удобнее обсудить по телефону? 8 800 101-36-12</a
+      >
+    </div>
+  </div>
+</section>

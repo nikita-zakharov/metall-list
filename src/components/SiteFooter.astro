@@ -1,0 +1,20 @@
+---
+interface Props {
+  compact: boolean;
+}
+
+const { compact } = Astro.props;
+---
+
+{compact ? (
+  <footer><div class="container">© «Металл-лист» · <a href="/policy.html#cookies">Настройки cookie</a></div></footer>
+) : (
+  <footer>
+    <div class="container footer-content">
+      <p>© «Металл-лист» · Работаем с 2012 года</p>
+      <p>Оцинкованная сталь НЛМК · Оптом и мелким оптом · С НДС</p>
+      <p><a href="/policy.html">Политика обработки персональных данных</a></p>
+      <p><a href="/policy.html#cookies">Настройки cookie</a></p>
+    </div>
+  </footer>
+)}

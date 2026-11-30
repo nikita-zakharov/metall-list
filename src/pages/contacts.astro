@@ -1,0 +1,92 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import sharedStyles from '../styles/ui-kit.css?url';
+import contactsStyles from '../styles/contacts.css?inline';
+---
+
+<SiteLayout
+  page="contacts"
+  title="Контакты и реквизиты — Металл-лист"
+  description="Контакты и реквизиты компании «Металл-лист». Адрес склада в Воронеже, часы работы, телефоны и электронная почта."
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href={sharedStyles} />
+    <style is:inline set:html={contactsStyles}></style>
+  </Fragment>
+
+  <main id="main">
+    <div class="container contacts-grid">
+      <section class="contacts-card" aria-labelledby="contact-details-title">
+        <h2 id="contact-details-title">Как с нами связаться</h2>
+        <dl class="contact-details">
+          <div>
+            <dt>Телефон</dt>
+            <dd>
+              <ul class="contact-phones">
+                <li>
+                  <a class="primary-phone" href="tel:88001013612"
+                    >8 800 101 36 12</a
+                  >
+                  <span class="phone-note">Бесплатно по России</span>
+                </li>
+                <li><a href="tel:+79529506976">+7 (952) 950-69-76</a></li>
+                <li><a href="tel:+74732406976">+7 (473) 240 69 76</a></li>
+                <li><a href="tel:+79531190232">+7 (953) 119-02-32</a></li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href="mailto:ser.zah70@mail.ru"
+                >ser.zah70@mail.ru</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>Адрес</dt>
+            <dd>г. Воронеж, ул. Базовая, 4</dd>
+          </div>
+          <div>
+            <dt>Часы работы</dt>
+            <dd>Пн–пт: 09:00–18:00<br />Сб–вс: выходной</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="contacts-card" aria-labelledby="company-details-title">
+        <h2 id="company-details-title">Реквизиты</h2>
+        <p>Индивидуальный предприниматель <strong>(с НДС)</strong></p>
+        <p><strong>Захаров Сергей Александрович</strong></p>
+        <dl class="company-details">
+          <div>
+            <dt>ИНН</dt>
+            <dd>366103728670</dd>
+          </div>
+          <div>
+            <dt>ОГРНИП</dt>
+            <dd>312366835300066</dd>
+          </div>
+          <div>
+            <dt>Р/сч</dt>
+            <dd>40802810413000046954</dd>
+          </div>
+          <div>
+            <dt>Банк</dt>
+            <dd>
+              ЦЕНТРАЛЬНО-ЧЕРНОЗЕМНЫЙ БАНК<br />ПАО СБЕРБАНК в г. Воронеж
+            </dd>
+          </div>
+          <div>
+            <dt>К/сч</dt>
+            <dd>30101810600000000681</dd>
+          </div>
+          <div>
+            <dt>БИК</dt>
+            <dd>042007681</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</SiteLayout>

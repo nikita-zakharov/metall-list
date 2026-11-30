@@ -1,0 +1,10 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+# Host
+Host: https://металл-лист-воронеж.рф
+
+# Sitemaps
+Sitemap: https://металл-лист-воронеж.рф/sitemap-index.xml

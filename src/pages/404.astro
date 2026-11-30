@@ -1,0 +1,120 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import sharedStyles from '../styles/ui-kit.css?url';
+---
+
+<SiteLayout
+  page="404"
+  title="Страница не найдена — Металл-лист"
+  description="Запрашиваемая страница сайта «Металл-лист» не найдена."
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href={sharedStyles} />
+    <meta name="robots" content="noindex" />
+  </Fragment>
+
+  <main class="not-found" id="main">
+    <div class="container">
+      <p class="error-code">404</p>
+      <h1>Страница не найдена</h1>
+      <p class="intro">Возможно, страница переехала или в адресе есть опечатка.</p>
+      <div class="actions">
+        <a class="button" href="/">На главную</a>
+      </div>
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  :global(a) {
+    color: inherit;
+  }
+
+  :global(a:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  :global(.skip) {
+    position: fixed;
+    top: 10px;
+    left: 16px;
+    z-index: 11;
+    padding: 12px;
+    background: var(--white);
+  }
+
+  :global(.skip:not(:focus)) {
+    transform: translateY(-150%);
+  }
+
+  .not-found {
+    display: grid;
+    flex: 1;
+    align-items: center;
+    padding-block: clamp(52px, 9vw, 112px);
+    background: #eef4ff;
+    text-align: center;
+  }
+
+  .error-code {
+    margin: 0;
+    color: var(--accent);
+    font-size: clamp(78px, 15vw, 156px);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1;
+  }
+
+  h1 {
+    margin: 14px auto 0;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .intro {
+    margin: 20px auto 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  :global(footer) {
+    padding-block: 27px;
+    font-size: 13px;
+  }
+
+  :global(.footer-content) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+
+  :global(.footer-content p) {
+    margin: 0;
+  }
+</style>

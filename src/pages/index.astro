@@ -1,0 +1,39 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import ProductsSection from '../components/home/ProductsSection.astro';
+import QualitySection from '../components/home/QualitySection.astro';
+import DeliverySection from '../components/home/DeliverySection.astro';
+import CompanySection from '../components/home/CompanySection.astro';
+import OrderSection from '../components/home/OrderSection.astro';
+import RequestSection from '../components/home/RequestSection.astro';
+import ContactSection from '../components/home/ContactSection.astro';
+import WarehousePhotoDialog from '../components/home/WarehousePhotoDialog.astro';
+import homeStyles from '../styles/home.css?inline';
+import sharedStyles from '../styles/ui-kit.css?inline';
+---
+
+<SiteLayout
+  page="home"
+  title="Оцинкованная сталь НЛМК для производства в Воронеже — Металл-лист"
+  description="Металл-лист — поставки оцинкованной стали НЛМК для производств с 2012 года. Листы со склада в Воронеже, рулоны и штрипс под заказ. Мелким оптом и оптом, с НДС. Уточните цену и наличие."
+>
+  <Fragment slot="head">
+    <style is:inline set:html={homeStyles}></style>
+    <style is:inline set:html={sharedStyles}></style>
+  </Fragment>
+
+  <main id="main">
+    <HeroSection />
+    <ProductsSection />
+    <QualitySection />
+    <DeliverySection />
+    <CompanySection />
+    <OrderSection />
+    <RequestSection />
+    <ContactSection />
+  </main>
+  <WarehousePhotoDialog />
+</SiteLayout>
+
+<script src="../scripts/home.js"></script>

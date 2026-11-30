@@ -1,0 +1,72 @@
+---
+interface Props {
+  page: 'home' | 'contacts' | 'policy' | '404';
+}
+
+const { page } = Astro.props;
+const isHome = page === 'home';
+const isContacts = page === 'contacts';
+const homeHref = isHome ? '#main' : '/';
+const homePrefix = isHome ? '' : '/';
+---
+
+<header>
+  <div class="container header-main">
+    <div class="brand-block">
+      <svg
+        class="brand-symbol"
+        viewBox="0 0 44 44"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M3 11 23 3l18 8-20 8L3 11Z" fill="currentColor"></path>
+        <path
+          d="m3 20 18 8 20-8M3 29l18 8 20-8"
+          stroke="currentColor"
+          stroke-width="5"
+        ></path>
+      </svg>
+      <div>
+        <a class="brand" href={homeHref} aria-label="Металл-лист — главная"
+          >МЕТАЛЛ-ЛИСТ</a
+        >
+        <span class="brand-note">Поставщик оцинкованной стали</span>
+      </div>
+    </div>
+    <div class="header-location">
+      <strong>Воронеж, ул. Базовая, 4</strong
+      ><span class={isContacts ? undefined : "muted"}>Поставляем по Воронежу и Черноземью</span>
+    </div>
+    <div class="header-contact">
+      <a class="header-phone" href="tel:88001013612">8 800 101-36-12</a>
+      <span class={isContacts ? "small" : "small muted"}
+        >Пн–пт, 09:00–18:00 · Звонок бесплатный</span
+      >
+    </div>
+    <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+      <span class="menu-icon" aria-hidden="true"></span>Меню
+    </button>
+  </div>
+  <div class="nav-wrap">
+    <nav class="container nav" aria-label="Разделы сайта">
+      <a href={homeHref}>Главная</a>
+      <a href={homePrefix + "#products"}>Продукция</a>
+      <a href={homePrefix + "#order"}>Как заказать</a>
+      <a href={homePrefix + "#delivery"}>Доставка и самовывоз</a>
+      <a href={homePrefix + "#company"}>О компании</a>
+      <a href="/contacts.html" aria-current={isContacts ? "page" : undefined}>Контакты</a>
+      <a class="nav-request" href={homePrefix + "#request"}>Оставить заявку</a>
+    </nav>
+  </div>
+</header>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+  <div class="container mobile-menu-heading">
+    <h2 id="mobile-menu-title">Меню</h2>
+    <button type="button" class="menu-close" aria-label="Закрыть меню" autofocus>
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+</dialog>
+
+<script src="../scripts/mobile-menu.js"></script>

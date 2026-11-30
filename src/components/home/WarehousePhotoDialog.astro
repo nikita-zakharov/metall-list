@@ -1,0 +1,35 @@
+<dialog class="warehouse-photo-dialog" aria-label="Просмотр фотографии">
+  <form method="dialog">
+    <button type="submit" aria-label="Закрыть фотографию" autofocus>
+      ×
+    </button>
+  </form>
+  <img alt="" />
+</dialog>
+
+<script>
+  const photoDialog = document.querySelector(".warehouse-photo-dialog");
+  const enlargedPhoto = photoDialog.querySelector("img");
+
+  document.querySelectorAll(".warehouse-photo-link").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        typeof photoDialog.showModal !== "function"
+      ) {
+        return;
+      }
+      event.preventDefault();
+      enlargedPhoto.alt = link.querySelector("img").alt;
+      enlargedPhoto.src = link.href;
+      photoDialog.showModal();
+    });
+  });
+
+  photoDialog.addEventListener("click", (event) => {
+    if (event.target === photoDialog) photoDialog.close();
+  });
+</script>
